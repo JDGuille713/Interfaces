@@ -16,8 +16,7 @@ public class ModeloMenu {
 
     public String leerArchivo(File archivo) {
         StringBuilder contenido = new StringBuilder();
-        try (BufferedReader br = new BufferedReader(
-                new InputStreamReader(new FileInputStream(archivo), StandardCharsets.UTF_8))) {
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(archivo), StandardCharsets.UTF_8))) {
             String linea;
             while ((linea = br.readLine()) != null) {
                 contenido.append(linea).append("\n");
@@ -30,8 +29,7 @@ public class ModeloMenu {
     }
 
     public boolean guardarArchivo(File archivo, String texto) {
-        try (BufferedWriter bw = new BufferedWriter(
-                new OutputStreamWriter(new FileOutputStream(archivo), StandardCharsets.UTF_8))) {
+        try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(archivo), StandardCharsets.UTF_8))) {
             bw.write(texto);
             this.archivoActual = archivo;
             return true;

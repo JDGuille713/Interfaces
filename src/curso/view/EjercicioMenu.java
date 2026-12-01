@@ -65,7 +65,7 @@ public class EjercicioMenu extends JFrame {
             panelPrincipal.add(new JScrollPane(areaTexto), BorderLayout.CENTER);
         }
 
-        setTitle("Ejercicio 1");
+        setTitle("Ejercicio Menu");
         inicializarMenu();
         inicializarToolBar();
 
