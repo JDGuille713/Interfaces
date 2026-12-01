@@ -4,8 +4,6 @@ import curso.model.ModeloMenu;
 import curso.view.EjercicioMenu;
 
 import javax.swing.*;
-import java.awt.Toolkit;
-import java.awt.datatransfer.StringSelection;
 import java.awt.print.PrinterException;
 import java.io.File;
 
@@ -20,27 +18,26 @@ public class ControladorMenu {
     }
 
     private void registrarEventos() {
-        // Nuevo (menú + icono)
+        // Archivo (menú + icono)
         vista.getItemNuevo().addActionListener(e -> nuevoArchivo());
         vista.getBtnNuevo().addActionListener(e -> nuevoArchivo());
 
-        // Abrir (menú + icono)
         vista.getItemAbrir().addActionListener(e -> abrirArchivo());
         vista.getBtnAbrir().addActionListener(e -> abrirArchivo());
 
-        // Guardar (menú + icono)
         vista.getItemGuardar().addActionListener(e -> guardarArchivo());
         vista.getBtnGuardar().addActionListener(e -> guardarArchivo());
 
-        // Guardar Como... (menú + icono)
         vista.getItemGuardarComo().addActionListener(e -> guardarArchivoComo());
         vista.getBtnGuardarComo().addActionListener(e -> guardarArchivoComo());
 
-        // Imprimir (menú + icono)
         vista.getItemImprimir().addActionListener(e -> imprimirArchivo());
         vista.getBtnImprimir().addActionListener(e -> imprimirArchivo());
 
-        // Edición: Copiar, Cortar y Pegar (menú + icono)
+        vista.getItemSalir().addActionListener(e -> salirAplicacion());
+        vista.getBtnSalir().addActionListener(e -> salirAplicacion());
+
+        // Edición (menú + icono)
         vista.getItemCopiar().addActionListener(e -> copiarTexto());
         vista.getBtnCopiar().addActionListener(e -> copiarTexto());
 
@@ -50,13 +47,15 @@ public class ControladorMenu {
         vista.getItemPegar().addActionListener(e -> pegarTexto());
         vista.getBtnPegar().addActionListener(e -> pegarTexto());
 
-        // Acerca de... (menú + icono)
+        vista.getItemSeleccionarTodo().addActionListener(e -> seleccionarTodo());
+        vista.getBtnSeleccionarTodo().addActionListener(e -> seleccionarTodo());
+
+        // Ayuda (menú + icono)
+        vista.getItemFuncionalidad().addActionListener(e -> mostrarFuncionalidad());
+        vista.getBtnFuncionalidad().addActionListener(e -> mostrarFuncionalidad());
+
         vista.getItemAcercaDe().addActionListener(e -> mostrarAcercaDe());
         vista.getBtnAcercaDe().addActionListener(e -> mostrarAcercaDe());
-
-        // Salir (menú + icono)
-        vista.getItemSalir().addActionListener(e -> salirAplicacion());
-        vista.getBtnSalir().addActionListener(e -> salirAplicacion());
     }
 
     private void nuevoArchivo() {
@@ -149,17 +148,12 @@ public class ControladorMenu {
     }
 
     private void copiarTexto() {
-        String texto = vista.getAreaTexto().getText();
-        StringSelection seleccion = new StringSelection(texto);
-        Toolkit.getDefaultToolkit().getSystemClipboard().setContents(seleccion, null);
+        vista.getAreaTexto().copy();
         vista.getAreaTexto().requestFocusInWindow();
     }
 
     private void cortarTexto() {
-        String texto = vista.getAreaTexto().getText();
-        StringSelection seleccion = new StringSelection(texto);
-        Toolkit.getDefaultToolkit().getSystemClipboard().setContents(seleccion, null);
-        vista.getAreaTexto().setText("");
+        vista.getAreaTexto().cut();
         vista.getAreaTexto().requestFocusInWindow();
     }
 
@@ -168,10 +162,27 @@ public class ControladorMenu {
         vista.getAreaTexto().requestFocusInWindow();
     }
 
+    private void seleccionarTodo() {
+        vista.getAreaTexto().requestFocusInWindow();
+        vista.getAreaTexto().selectAll();
+    }
+
+    private void mostrarFuncionalidad() {
+        JOptionPane.showMessageDialog(
+                vista,
+                "Funcionalidad de la aplicación:\n\n" +
+                        "• Archivo: Crear, abrir, guardar e imprimir documentos de texto.\n" +
+                        "• Edición: Copiar, cortar, pegar y seleccionar todo el contenido.\n" +
+                        "• Barra de herramientas: Acceso rápido mediante iconos a las acciones principales.",
+                "Funcionalidad",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
     private void mostrarAcercaDe() {
         JOptionPane.showMessageDialog(
                 vista,
-                "Nombre: Guillermo Repullo Estevez\nCurso: 2ºDAM",
+                "Nombre: Guillermo Repullo\nCurso: 2ºDAM",
                 "Acerca de...",
                 JOptionPane.INFORMATION_MESSAGE
         );

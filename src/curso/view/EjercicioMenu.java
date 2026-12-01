@@ -15,19 +15,24 @@ public class EjercicioMenu extends JFrame {
 
     // Componentes de la barra de menú
     private JMenuBar menuBar;
+
     private JMenu menuArchivo;
     private JMenuItem itemNuevo;
     private JMenuItem itemAbrir;
     private JMenuItem itemGuardar;
     private JMenuItem itemGuardarComo;
     private JMenuItem itemImprimir;
-    private JMenuItem itemAcercaDe;
     private JMenuItem itemSalir;
 
     private JMenu menuEdicion;
     private JMenuItem itemCopiar;
     private JMenuItem itemCortar;
     private JMenuItem itemPegar;
+    private JMenuItem itemSeleccionarTodo;
+
+    private JMenu menuAyuda;
+    private JMenuItem itemFuncionalidad;
+    private JMenuItem itemAcercaDe;
 
     // Componentes de la barra de herramientas (iconos)
     private JToolBar toolBar;
@@ -39,7 +44,9 @@ public class EjercicioMenu extends JFrame {
     private JButton btnCopiar;
     private JButton btnCortar;
     private JButton btnPegar;
+    private JButton btnSeleccionarTodo;
     private JButton btnAcercaDe;
+    private JButton btnFuncionalidad;
     private JButton btnSalir;
 
     public static void main(String[] args) {
@@ -90,7 +97,6 @@ public class EjercicioMenu extends JFrame {
         itemGuardar = new JMenuItem("Guardar");
         itemGuardarComo = new JMenuItem("Guardar Como...");
         itemImprimir = new JMenuItem("Imprimir");
-        itemAcercaDe = new JMenuItem("Acerca de...");
         itemSalir = new JMenuItem("Salir");
 
         menuArchivo.add(itemNuevo);
@@ -99,7 +105,6 @@ public class EjercicioMenu extends JFrame {
         menuArchivo.add(itemGuardarComo);
         menuArchivo.add(itemImprimir);
         menuArchivo.addSeparator();
-        menuArchivo.add(itemAcercaDe);
         menuArchivo.add(itemSalir);
 
         // Desplegable Edición
@@ -107,13 +112,25 @@ public class EjercicioMenu extends JFrame {
         itemCopiar = new JMenuItem("Copiar");
         itemCortar = new JMenuItem("Cortar");
         itemPegar = new JMenuItem("Pegar");
+        itemSeleccionarTodo = new JMenuItem("Seleccionar todo");
 
         menuEdicion.add(itemCopiar);
         menuEdicion.add(itemCortar);
         menuEdicion.add(itemPegar);
+        menuEdicion.addSeparator();
+        menuEdicion.add(itemSeleccionarTodo);
+
+        // Desplegable Ayuda
+        menuAyuda = new JMenu("Ayuda");
+        itemFuncionalidad = new JMenuItem("Funcionalidad");
+        itemAcercaDe = new JMenuItem("Acerca de...");
+
+        menuAyuda.add(itemFuncionalidad);
+        menuAyuda.add(itemAcercaDe);
 
         menuBar.add(menuArchivo);
         menuBar.add(menuEdicion);
+        menuBar.add(menuAyuda);
         setJMenuBar(menuBar);
     }
 
@@ -131,9 +148,11 @@ public class EjercicioMenu extends JFrame {
         btnCopiar = crearBotonToolBar("/curso/resource/EjercicioMenu/copiar.png", "Copiar");
         btnCortar = crearBotonToolBar("/curso/resource/EjercicioMenu/cortar.png", "Cortar");
         btnPegar = crearBotonToolBar("/curso/resource/EjercicioMenu/pegar.png", "Pegar");
+        btnSeleccionarTodo = crearBotonToolBar("/curso/resource/EjercicioMenu/seleccionar-todo.png", "Seleccionar todo");
 
-        // Iconos de Acerca de y Salir
+        // Iconos de Ayuda y Salir
         btnAcercaDe = crearBotonToolBar("/curso/resource/EjercicioMenu/acerca-de.png", "Acerca de...");
+        btnFuncionalidad = crearBotonToolBar("/curso/resource/EjercicioMenu/funcionalidad.png", "Funcionalidad");
         btnSalir = crearBotonToolBar("/curso/resource/EjercicioMenu/salir.png", "Salir");
 
         toolBar.add(btnNuevo);
@@ -145,8 +164,10 @@ public class EjercicioMenu extends JFrame {
         toolBar.add(btnCopiar);
         toolBar.add(btnCortar);
         toolBar.add(btnPegar);
+        toolBar.add(btnSeleccionarTodo);
         toolBar.addSeparator();
         toolBar.add(btnAcercaDe);
+        toolBar.add(btnFuncionalidad);
         toolBar.add(btnSalir);
     }
 
@@ -177,13 +198,17 @@ public class EjercicioMenu extends JFrame {
     public JMenuItem getItemGuardar() { return itemGuardar; }
     public JMenuItem getItemGuardarComo() { return itemGuardarComo; }
     public JMenuItem getItemImprimir() { return itemImprimir; }
-    public JMenuItem getItemAcercaDe() { return itemAcercaDe; }
     public JMenuItem getItemSalir() { return itemSalir; }
 
     // Getters del menú Edición
     public JMenuItem getItemCopiar() { return itemCopiar; }
     public JMenuItem getItemCortar() { return itemCortar; }
     public JMenuItem getItemPegar() { return itemPegar; }
+    public JMenuItem getItemSeleccionarTodo() { return itemSeleccionarTodo; }
+
+    // Getters del menú Ayuda
+    public JMenuItem getItemFuncionalidad() { return itemFuncionalidad; }
+    public JMenuItem getItemAcercaDe() { return itemAcercaDe; }
 
     // Getters de la barra de herramientas
     public JButton getBtnNuevo() { return btnNuevo; }
@@ -194,6 +219,8 @@ public class EjercicioMenu extends JFrame {
     public JButton getBtnCopiar() { return btnCopiar; }
     public JButton getBtnCortar() { return btnCortar; }
     public JButton getBtnPegar() { return btnPegar; }
+    public JButton getBtnSeleccionarTodo() { return btnSeleccionarTodo; }
     public JButton getBtnAcercaDe() { return btnAcercaDe; }
+    public JButton getBtnFuncionalidad() { return btnFuncionalidad; }
     public JButton getBtnSalir() { return btnSalir; }
 }
